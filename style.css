@@ -1,0 +1,152 @@
+:root { 
+    --primary: #1a1a2e; 
+    --accent: #e67e22; 
+    --bg-light: #f4f7f6;
+    --text-dark: #2d3436;
+}
+
+body { 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    margin: 0; 
+    background: var(--bg-light); 
+    color: var(--text-dark); 
+    line-height: 1.6;
+}
+
+/* Base Page Structure */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 2rem; 
+}
+
+/* Global Navigation (Includes Search & Category) */
+nav { 
+    background: var(--primary); 
+    color: white; 
+    padding: 1rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo h1 { margin: 0; font-size: 1.5rem; color: #fff; text-decoration: none; }
+.nav-logo a { text-decoration: none; }
+
+/* Mid-Nav: Search and Category */
+.nav-middle {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    max-width: 600px;
+    margin: 0 20px;
+}
+.nav-middle select, .nav-middle input {
+    margin: 0; /* Remove default margin for alignment */
+}
+
+/* Right-Nav: Links */
+.nav-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.nav-links a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 500; 
+    font-size: 0.9rem;
+}
+.nav-links a.active { color: var(--accent); }
+
+
+/* Fixed Product Grid (Prevents Overlap) */
+.product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 25px; 
+    padding: 0;
+}
+
+.card { 
+    background: white; 
+    padding: 1.5rem; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+    text-align: center; 
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensures all cards match height */
+}
+.card:hover { transform: translateY(-5px); }
+
+/* The fix for images breaking the layout */
+.card-img-container {
+    width: 100%;
+    height: 200px; /* Force dedicated height */
+    overflow: hidden;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fdfdfd;
+}
+.card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* Fills space without stretching */
+}
+
+.card h3 { font-size: 1.1rem; margin: 10px 0 5px; color: var(--text-dark); }
+.card .price { color: #2ecc71; font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
+
+/* Spacer to push buttons to the bottom of cards */
+.card-spacer { flex-grow: 1; }
+
+/* Uniform Buttons */
+.btn { 
+    background: var(--accent); 
+    color: white; 
+    border: none; 
+    padding: 12px 20px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-decoration: none; 
+    display: inline-block; 
+    transition: 0.2s;
+    text-align: center;
+}
+.btn:hover { background: #d35400; }
+.btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+.btn-secondary { background: #636e72; }
+.btn-danger { background: #ff7675; }
+
+/* Uniform Form Inputs */
+input, select, textarea { 
+    padding: 12px; 
+    width: 100%; 
+    margin: 10px 0; 
+    border: 1px solid #ddd; 
+    border-radius: 5px; 
+    box-sizing: border-box; 
+    font-family: inherit;
+}
+
+/* Cart Table Styling */
+.cart-table {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 5px;
+    background: #fdfdfd;
+}
